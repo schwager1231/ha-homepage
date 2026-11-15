@@ -233,7 +233,8 @@
     <a href="#heizung">Heizung</a>
     <a href="#sicherheit">Sicherheit</a>
     <a href="#komfort">Komfort</a>
-    <a href="#fernbedienung">Fernbedienung<span class="new">Neu</span></a>
+    <a href="#fernbedienung">Fernbedienung</a>
+    <a href="#n8n">n8n<span class="new">Neu</span></a>
     <a href="#paperless">Paperless</a>
     <a href="#automationen">Automationen</a>
     <a href="#technik">Technik</a>
@@ -367,7 +368,7 @@
 </section></div>
 
 <section id="fernbedienung">
-  <h2>Die Fernbedienung.<span class="new">Neu</span></h2>
+  <h2>Die Fernbedienung.</h2>
   <p class="sub">Für die beiden Saugroboter gibt es jetzt eine eigene Fernbedienung im Home-Assistant-Dashboard. Eine pro Etage, gebaut wie eine echte: Start in der Mitte, Akku im Ring, Saugstärke darunter.</p>
   <div class="remote-wrap">
     <div>
@@ -424,6 +425,20 @@
   </div>
 </section>
 
+<div class="band"><section id="n8n">
+  <h2>Die Botengänge.<span class="new">Neu</span></h2>
+  <p class="sub">Auf dem NAS läuft jetzt n8n, ein Werkzeug für Abläufe, die man aus Bausteinen zusammensetzt. Es übernimmt alles, was nicht direkt in Home Assistant gehört: Meldungen vom NAS weiterleiten und jeden Morgen die Mails zusammenfassen.</p>
+  <div class="grid">
+    <div class="card"><div class="icon">🚨</div><h3>NAS-Alarme</h3>
+      <p>Das NAS schickt jede Systemmeldung per Webhook an n8n. Ist sie kritisch, etwa ein Fehler, ein Ausfall oder eine Warnung, kommt zusätzlich ein Push aufs Smartphone.</p></div>
+    <div class="card"><div class="icon">📣</div><h3>Benachrichtigen</h3>
+      <p>Ein gemeinsamer Versand, den die anderen Abläufe aufrufen. Er verschickt per Mail und als Push über Home Assistant. Ein neuer Kanal wird so nur an einer Stelle eingerichtet.</p></div>
+    <div class="card"><div class="icon">☕</div><h3>Mail-Zusammenfassung</h3>
+      <p>n8n sammelt neue Mails per IMAP aus dem Postfach. Jeden Morgen um 7 Uhr fasst Claude sie zusammen, und das Ergebnis kommt als Mail.</p></div>
+  </div>
+  <p class="note" style="margin-top:32px">n8n läuft als Docker-Container auf dem Synology-NAS im Heimnetz. Zugangsdaten für Mail, Home Assistant und Claude liegen nur in n8n selbst, nicht in den Abläufen.</p>
+</section></div>
+
 <section id="paperless">
   <h2>Papierlos. Endlich.</h2>
   <p class="sub">Briefe, Rechnungen, Verträge: Alles, was gescannt wird, landet automatisch in Paperless-ngx, wird per Texterkennung durchsuchbar und meldet sich in Home Assistant.</p>
@@ -453,7 +468,7 @@
   <div class="grid">
     <div class="card"><h3>Plattform</h3>
       <span class="pill">Home Assistant OS</span><span class="pill">Synology NAS</span>
-      <span class="pill">MQTT (Mosquitto)</span><span class="pill">FRITZ!Box</span><span class="pill">VPN-Fernzugriff</span><span class="pill">2FA</span></div>
+      <span class="pill">MQTT (Mosquitto)</span><span class="pill">n8n (Docker)</span><span class="pill">FRITZ!Box</span><span class="pill">VPN-Fernzugriff</span><span class="pill">2FA</span></div>
     <div class="card"><h3>Energie</h3>
       <span class="pill">SolaX Cloud</span><span class="pill">APsystems EZ1</span><span class="pill">Tasmota</span>
       <span class="pill">Xtend Tuya</span><span class="pill">Utility Meter</span><span class="pill">Homematic IP</span></div>
@@ -496,8 +511,10 @@
       <p>Die FRITZ!Box ist eingebunden, ein Wächter meldet, wenn Router, Switch oder ein Access Point ausfallen, und jedes neue Gerät im WLAN fällt sofort auf. Über die Smartphones im WLAN weiß Home Assistant, wer zuhause ist.</p></div></li>
     <li><span class="n">Nov 2026</span><div><b>Die Heizung wird Raum für Raum smart</b>
       <p>Homematic IP bringt die Raumthermostate der Fußbodenheizung in Home Assistant. Dazu kamen ein Urlaubsmodus für das ganze Haus, eine Automation, die Solarstrom-Überschuss als Wärme im Fußboden speichert, und die Arbeitszahl der Wärmepumpe für Tag und Monat.</p></div></li>
-    <li><span class="n">Nov 2026</span><div><b>Die Saugroboter bekommen eine Fernbedienung<span class="new">Neu</span></b>
+    <li><span class="n">Nov 2026</span><div><b>Die Saugroboter bekommen eine Fernbedienung</b>
       <p>Für jeden der beiden Saugroboter gibt es im Dashboard eine Fernbedienung: Start, Pause, zurück zur Station, Saugstärke und Akkustand auf einen Blick. Dazu zwei Knöpfe für beide zugleich und die Restlaufzeit von Filter und Bürsten.</p></div></li>
+    <li><span class="n">Nov 2026</span><div><b>n8n übernimmt die Botengänge<span class="new">Neu</span></b>
+      <p>Auf dem NAS läuft n8n im Docker-Container. Es leitet Meldungen vom NAS weiter, schickt bei kritischen einen Push, verteilt Nachrichten über einen gemeinsamen Versand und lässt Claude jeden Morgen die neuen Mails zusammenfassen.</p></div></li>
   </ol>
 
   <h3 class="sub-h">Was ich anderen mitgeben möchte</h3>
@@ -552,6 +569,7 @@
         <li><a href="https://hacs.xyz/" target="_blank" rel="noopener">HACS</a><br>Der Community-Store, über den alles oben ins Haus kam.</li>
         <li><a href="https://tasmota.github.io/docs/" target="_blank" rel="noopener">Tasmota</a> und <a href="https://mosquitto.org/" target="_blank" rel="noopener">Mosquitto</a><br>Lesekopf am Stromzähler und der MQTT-Broker dazu.</li>
         <li><a href="https://docs.paperless-ngx.com/" target="_blank" rel="noopener">Paperless-ngx</a><br>Das papierlose Archiv.</li>
+        <li><a href="https://n8n.io/" target="_blank" rel="noopener">n8n</a><br>Die Abläufe hinter den Kulissen, vom NAS-Alarm bis zur Mail-Zusammenfassung.</li>
       </ul></div>
   </div>
   <p class="note" style="margin-top:32px">Wer eines dieser Projekte nutzt: Ein Stern auf GitHub, ein guter Fehlerbericht oder eine kleine Spende hilft den Entwicklern mehr, als man denkt.</p>
