@@ -983,7 +983,7 @@
       if (!run) return;
       const dt = Math.min(.05, (now - tPrev) / 1000); tPrev = now;
       simulate(dt);
-      if (!drag) cam.yaw += dt * .07;
+      if (!drag) cam.yaw += dt * .18;
       draw(now, dt);
       if (now - hudT > 500) { hudT = now; big(wdEl, byId.inet.srx); big(wuEl, byId.inet.stx); }
       requestAnimationFrame(frame);
