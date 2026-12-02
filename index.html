@@ -163,6 +163,29 @@
   .next { color: var(--muted); font-size: 19px; max-width: 760px; margin: 0; }
   @media (max-width: 500px) { .steps li { grid-template-columns: 1fr; gap: 4px; } }
   .quote { font-size: clamp(22px, 3vw, 30px); line-height: 1.3; letter-spacing: -.01em; max-width: 760px; margin: 56px 0 0; text-wrap: balance; }
+
+  /* Glassmorphism: Abschnitt Server */
+  .glass-stage { position: relative; isolation: isolate; }
+  .glass-stage .orb { position: absolute; z-index: -1; border-radius: 50%; filter: blur(40px); opacity: .75; pointer-events: none;
+    animation: orb 18s ease-in-out infinite alternate; }
+  .glass-stage .o1 { width: 360px; height: 360px; left: 2%; top: -20px; background: radial-gradient(circle, #2997ff, transparent 70%); }
+  .glass-stage .o2 { width: 340px; height: 340px; right: 2%; top: -40px; background: radial-gradient(circle, #64d2ff, transparent 70%); animation-delay: -6s; }
+  .glass-stage .o3 { width: 320px; height: 320px; left: 36%; top: 22%; background: radial-gradient(circle, #ffb340, transparent 70%); opacity: .5; animation-delay: -12s; }
+  .glass-stage .o4 { width: 360px; height: 360px; left: 45%; bottom: 0; background: radial-gradient(circle, #bf5af2, transparent 70%); opacity: .5; animation-delay: -9s; }
+  @keyframes orb { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,-30px) scale(1.12); } }
+  .glass { background: linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.03));
+    border: 1px solid rgba(255,255,255,.16); border-top-color: rgba(255,255,255,.28);
+    backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+    box-shadow: 0 20px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12); }
+  .glass .icon { display: inline-grid; place-items: center; width: 60px; height: 60px; border-radius: 18px;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); }
+  .glass-panel { margin-top: 0; padding: 8px 28px; border-radius: var(--radius); max-width: 820px; }
+  .glass-panel .steps { max-width: none; }
+  .glass-panel .steps li { border-top-color: rgba(255,255,255,.1); }
+  .glass-panel .steps li:first-child { border-top: 0; }
+  .glass-panel .steps li:last-child { border-bottom: 0; }
+  @media (max-width: 500px) { .glass-panel { padding: 4px 20px; } .glass-stage .orb { width: 220px; height: 220px; } }
+  @media (prefers-reduced-motion: reduce) { .glass-stage .orb { animation: none; } }
   .new { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 2px 8px; border-radius: 980px;
     background: var(--sun); color: #000; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; line-height: 1.5; }
   h2 .new { font-size: 13px; vertical-align: super; }
@@ -259,7 +282,8 @@
     <a href="#komfort">Komfort</a>
     <a href="#fernbedienung">Fernbedienung</a>
     <a href="#n8n">n8n</a>
-    <a href="#netzwerk">Netzwerk 3D<span class="new">Neu</span></a>
+    <a href="#netzwerk">Netzwerk 3D</a>
+    <a href="#server">Server<span class="new">Neu</span></a>
     <a href="#paperless">Paperless</a>
     <a href="#automationen">Automationen</a>
     <a href="#technik">Technik</a>
@@ -465,7 +489,7 @@
 </section></div>
 
 <section id="netzwerk">
-  <h2>Das Netz in 3D.<span class="new">Neu</span></h2>
+  <h2>Das Netz in 3D.</h2>
   <p class="sub">Ein eigenes Dashboard zeigt das Heimnetz als drehbaren Neon-Plan: oben das Internet, darunter Router, Switch und Access Points, ganz unten jedes Gerät. Leuchtende Teilchen wandern die Leitungen entlang. Je mehr Daten fließen, desto dichter und wärmer werden sie.</p>
   <div class="n3d" id="n3d">
     <canvas aria-label="Animierter 3D-Netzwerkplan mit Beispieldaten" role="img"></canvas>
@@ -488,6 +512,34 @@
   </div>
   <p class="note" style="margin-top:32px">Die echte Karte zeigt Adressen und Gerätenamen nur im eigenen Dashboard. Auf dieser Seite stehen weder IP- noch MAC-Adressen, und die Karte braucht keinen Schlüssel: Sie nutzt die bestehende Anmeldung im Dashboard.</p>
 </section>
+
+<div class="band"><section id="server">
+  <h2>Ein eigenes Zuhause für Home Assistant.<span class="new">Neu</span></h2>
+  <p class="sub">Home Assistant ist auf einen eigenen kleinen Rechner umgezogen: einen sparsamen Thin Client, auf dem Proxmox läuft. Dazu kommt Glance, eine schlanke Startseite, die alles Wichtige auf einen Blick zeigt.</p>
+  <div class="glass-stage">
+  <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span>
+  <div class="grid">
+    <div class="card glass"><div class="icon">🖥️</div><h3>Der Thin Client</h3>
+      <p>Ein kleiner Rechner, wie man ihn aus Büros kennt. Er braucht kaum Strom, läuft rund um die Uhr und hat nur eine Aufgabe: das Smart Home. Damit hängt Home Assistant an keinem anderen Gerät mehr.</p></div>
+    <div class="card glass"><div class="icon">🧱</div><h3>Proxmox als Unterbau</h3>
+      <p>Auf dem Thin Client läuft Proxmox VE, eine freie Plattform für virtuelle Maschinen. Home Assistant OS ist darin eine eigene VM mit zwei Kernen und vier Gigabyte Arbeitsspeicher. So lässt sich die ganze VM sichern, verschieben oder auf einen früheren Stand zurücksetzen.</p></div>
+    <div class="card glass"><div class="icon">👀</div><h3>Glance als Startseite</h3>
+      <p>Glance ist ein selbst gehostetes Dashboard, das mehrere Quellen auf einer ruhigen Seite sammelt, etwa Wetter, Nachrichten, Kalender und den Zustand der eigenen Dienste. Es ist schnell, braucht kaum Ressourcen und wird über eine einzige Konfigurationsdatei eingerichtet.</p></div>
+  </div>
+  <h3 class="sub-h">So lief der Umzug</h3>
+  <div class="glass glass-panel"><ol class="steps">
+    <li><span class="n">1</span><div><b>Proxmox aufsetzen</b>
+      <p>Proxmox VE auf den Thin Client installiert und eine VM mit dem offiziellen Home-Assistant-OS-Abbild angelegt.</p></div></li>
+    <li><span class="n">2</span><div><b>Sicherung einspielen</b>
+      <p>Eine vollständige Sicherung vom alten System in die neue VM zurückgespielt. Integrationen, Automationen, Dashboards und der Verlauf kamen komplett mit.</p></div></li>
+    <li><span class="n">3</span><div><b>Prüfen und umschalten</b>
+      <p>Geräte, Apps und Automationen durchgesehen, dann das alte System abgeschaltet. Für Smartphones und Dashboards hat sich nichts geändert.</p></div></li>
+    <li><span class="n">4</span><div><b>Sicherungen einrichten</b>
+      <p>Home Assistant sichert sich jetzt jede Nacht selbst, verschlüsselt und samt Datenbank und Apps. So ist der Stand jederzeit wiederherstellbar.</p></div></li>
+  </ol></div>
+  </div>
+  <p class="note" style="margin-top:32px">Proxmox, Home Assistant und Glance sind nur im Heimnetz erreichbar, von unterwegs wie bisher nur über das VPN. Die Sicherungen sind verschlüsselt. Adressen, Zugangsschlüssel und Speicherorte stehen bewusst nicht auf dieser Seite.</p>
+</section></div>
 
 <section id="paperless">
   <h2>Papierlos. Endlich.</h2>
@@ -514,11 +566,11 @@
 
 <section id="technik">
   <h2>Unter der Haube.</h2>
-  <p class="sub">Home Assistant OS auf eigener Hardware, ergänzt um ein NAS für Medien und Daten.</p>
+  <p class="sub">Home Assistant OS als virtuelle Maschine unter Proxmox auf einem Thin Client, ergänzt um ein NAS für Medien und Daten.</p>
   <div class="grid">
     <div class="card"><h3>Plattform</h3>
-      <span class="pill">Home Assistant OS</span><span class="pill">Synology NAS</span>
-      <span class="pill">MQTT (Mosquitto)</span><span class="pill">n8n (Docker)</span><span class="pill">FRITZ!Box</span><span class="pill">VPN-Fernzugriff</span><span class="pill">2FA</span></div>
+      <span class="pill">Home Assistant OS</span><span class="pill">Proxmox VE</span><span class="pill">Thin Client</span><span class="pill">Synology NAS</span>
+      <span class="pill">MQTT (Mosquitto)</span><span class="pill">n8n (Docker)</span><span class="pill">FRITZ!Box</span><span class="pill">VPN-Fernzugriff</span><span class="pill">2FA</span><span class="pill">Glance</span></div>
     <div class="card"><h3>Energie</h3>
       <span class="pill">SolaX Cloud</span><span class="pill">APsystems EZ1</span><span class="pill">Tasmota</span>
       <span class="pill">Xtend Tuya</span><span class="pill">Utility Meter</span><span class="pill">Homematic IP</span></div>
@@ -565,8 +617,10 @@
       <p>Für jeden der beiden Saugroboter gibt es im Dashboard eine Fernbedienung: Start, Pause, zurück zur Station, Saugstärke und Akkustand auf einen Blick. Dazu zwei Knöpfe für beide zugleich und die Restlaufzeit von Filter und Bürsten.</p></div></li>
     <li><span class="n">Nov 2026</span><div><b>n8n übernimmt die Botengänge</b>
       <p>Auf dem NAS läuft n8n im Docker-Container. Es leitet Meldungen vom NAS weiter, schickt bei kritischen einen Push, verteilt Nachrichten über einen gemeinsamen Versand und lässt Claude jeden Morgen die neuen Mails zusammenfassen.</p></div></li>
-    <li><span class="n">Nov 2026</span><div><b>Das Netzwerk in 3D<span class="new">Neu</span></b>
+    <li><span class="n">Nov 2026</span><div><b>Das Netzwerk in 3D</b>
       <p>Ein eigenes Dashboard zeigt das ganze Heimnetz als drehbaren Neon-Plan, live aus UniFi Network und FRITZ!Box: wer an welchem Access Point hängt und wo gerade wie viele Daten fließen. Gebaut als selbst geschriebene Dashboard-Karte, ohne Zusatz-Bibliothek.</p></div></li>
+    <li><span class="n">Dez 2026</span><div><b>Umzug auf Proxmox, dazu Glance<span class="new">Neu</span></b>
+      <p>Home Assistant läuft jetzt als virtuelle Maschine unter Proxmox auf einem eigenen, sparsamen Thin Client. Jede Nacht entsteht eine verschlüsselte Sicherung. Neu dazu kam Glance, eine schlanke Startseite, die alles Wichtige auf einer Seite sammelt.</p></div></li>
   </ol>
 
   <h3 class="sub-h">Was ich anderen mitgeben möchte</h3>
@@ -622,6 +676,8 @@
         <li><a href="https://tasmota.github.io/docs/" target="_blank" rel="noopener">Tasmota</a> und <a href="https://mosquitto.org/" target="_blank" rel="noopener">Mosquitto</a><br>Lesekopf am Stromzähler und der MQTT-Broker dazu.</li>
         <li><a href="https://docs.paperless-ngx.com/" target="_blank" rel="noopener">Paperless-ngx</a><br>Das papierlose Archiv.</li>
         <li><a href="https://n8n.io/" target="_blank" rel="noopener">n8n</a><br>Die Abläufe hinter den Kulissen, vom NAS-Alarm bis zur Mail-Zusammenfassung.</li>
+        <li><a href="https://www.proxmox.com/de/" target="_blank" rel="noopener">Proxmox VE</a> <span>von Proxmox Server Solutions</span><br>Der Unterbau, auf dem Home Assistant als VM läuft. Dahinter stecken Debian, KVM und QEMU.</li>
+        <li><a href="https://github.com/glanceapp/glance" target="_blank" rel="noopener">Glance</a> <span>von glanceapp</span><br>Die schlanke Startseite, die alles Wichtige auf einen Blick zeigt.</li>
       </ul></div>
   </div>
   <p class="note" style="margin-top:32px">Wer eines dieser Projekte nutzt: Ein Stern auf GitHub, ein guter Fehlerbericht oder eine kleine Spende hilft den Entwicklern mehr, als man denkt.</p>
