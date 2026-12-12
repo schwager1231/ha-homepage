@@ -269,32 +269,82 @@
     .js .rv, .js .hero .w, .js .hero .eyebrow, .js .hero .lead, .js .hero .stats { opacity: 1 !important; transform: none !important; filter: none !important; }
     html { scroll-behavior: auto; }
   }
+
+  /* ===== Navigation neu ===== */
+  .nav-inner { overflow: visible; gap: 6px; }
+  .nav-inner .brand { color: var(--text); font-size: 15px; }
+  .nav-inner .brand::after { display: none; }
+  .nav-desk { display: flex; align-items: center; gap: 2px; }
+  .nav-desk .top { padding: 6px 12px; }
+  .nav-desk .top::after { bottom: -8px !important; left: 12px !important; right: 12px !important; }
+  .dd { position: relative; }
+  .dd-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 980px;
+    color: var(--muted); font-size: 13px; transition: color .25s, background .25s; }
+  .dd-btn i { width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .25s; }
+  .dd:hover .dd-btn, .dd.open .dd-btn { color: var(--text); background: rgba(255,255,255,.07); }
+  .dd.has-active .dd-btn { color: var(--text); }
+  .dd.has-active .dd-btn::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); margin-right: 2px; }
+  .dd.open .dd-btn i { transform: translateY(1px) rotate(225deg); }
+  .dd-panel { position: absolute; top: calc(100% + 10px); left: 50%; min-width: 260px; padding: 8px; border-radius: 18px;
+    background: #16171b; backdrop-filter: saturate(180%) blur(24px); -webkit-backdrop-filter: saturate(180%) blur(24px);
+    border: 1px solid rgba(255,255,255,.1); box-shadow: 0 24px 60px rgba(0,0,0,.55);
+    opacity: 0; visibility: hidden; transform: translate(-50%, -6px) scale(.98); transition: opacity .2s, transform .2s, visibility .2s; }
+  .dd-panel.wide { display: grid; grid-template-columns: 1fr 1fr; min-width: 500px; left: auto; right: -110px; transform: translateY(-6px) scale(.98); }
+  .dd.open .dd-panel.wide { transform: none; }
+  .dd.open .dd-panel { opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1); }
+  .dd-panel a, .sheet a { display: block; padding: 10px 14px; border-radius: 12px; color: var(--text); white-space: nowrap; }
+  .dd-panel a::after { display: none; }
+  .dd-panel a:hover, .dd-panel a.active { background: rgba(255,255,255,.07); text-decoration: none; }
+  .dd-panel a b, .sheet a b { display: block; font-size: 14px; font-weight: 600; }
+  .dd-panel a small, .sheet a small { display: block; color: var(--dim); font-size: 12px; }
+  .dd-panel a.active b { color: var(--accent); }
+  .nav-cta { margin-left: 10px; padding: 5px 14px !important; border-radius: 980px; background: var(--accent); color: #fff !important; font-weight: 600; font-size: 12px !important; }
+  .nav-cta::after { display: none; }
+  .nav-cta:hover { filter: brightness(1.1); }
+  .burger { all: unset; cursor: pointer; width: 36px; height: 36px; border-radius: 50%; position: relative; }
+  .nav-here, .burger { display: none; }
+  .burger span { position: absolute; left: 10px; right: 10px; height: 1.5px; background: var(--text); border-radius: 2px; transition: transform .3s, top .3s; }
+  .burger span:first-child { top: 14px; } .burger span:last-child { top: 21px; }
+  body.menu-open .burger span:first-child { top: 17.5px; transform: rotate(45deg); }
+  body.menu-open .burger span:last-child { top: 17.5px; transform: rotate(-45deg); }
+  .sheet { position: fixed; inset: 48px 0 0; z-index: 9; overflow-y: auto; background: rgba(0,0,0,.82);
+    backdrop-filter: saturate(180%) blur(28px); -webkit-backdrop-filter: saturate(180%) blur(28px); }
+  .sheet-inner { padding: 12px 20px 40px; max-width: 520px; margin: 0 auto; }
+  .sh-group { padding: 14px 0 6px; border-bottom: 1px solid rgba(255,255,255,.07); }
+  .sh-group p { margin: 0 0 4px 14px; color: var(--dim); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .sheet a b { font-size: 21px; letter-spacing: -.01em; }
+  .sheet a small { font-size: 13px; }
+  .sheet a.active b { color: var(--accent); }
+  .sheet a:hover { text-decoration: none; }
+  .sheet .sheet-cta { margin-top: 24px; text-align: center; background: var(--accent); border-radius: 980px; font-weight: 600; }
+  body.menu-open .sheet .sh-group { animation: shIn .4s both; }
+  body.menu-open .sheet .sh-group:nth-child(2) { animation-delay: .04s; } body.menu-open .sheet .sh-group:nth-child(3) { animation-delay: .08s; } body.menu-open .sheet .sh-group:nth-child(4) { animation-delay: .12s; }
+  @keyframes shIn { from { opacity: 0; transform: translateY(-8px); } }
+  body.menu-open { overflow: hidden; }
+  @media (max-width: 900px) {
+    .nav-desk, .nav-cta { display: none; }
+    .nav-here { display: block; color: var(--muted); font-size: 13px; margin-right: 4px; transition: opacity .25s; }
+    body.menu-open .nav-here { opacity: 0; }
+    .burger { display: block; }
+  }
+  @media (prefers-reduced-motion: reduce) { .dd-panel, .burger span { transition: none; } body.menu-open .sheet .sh-group { animation: none; } }
 </style>
 </head>
 <body>
 
 <nav>
   <div class="nav-inner">
-    <span class="brand">⌂ Smart Home</span>
-    <a href="#energie">Energie</a>
-    <a href="#heizung">Heizung</a>
-    <a href="#sicherheit">Sicherheit</a>
-    <a href="#komfort">Komfort</a>
-    <a href="#fernbedienung">Fernbedienung</a>
-    <a href="#n8n">n8n</a>
-    <a href="#netzwerk">Netzwerk 3D</a>
-    <a href="#server">Server<span class="new">Neu</span></a>
-    <a href="#paperless">Paperless</a>
-    <a href="#automationen">Automationen</a>
-    <a href="#technik">Technik</a>
-    <a href="#entstehung">Projekt</a>
-    <a href="#danke">Danke</a>
-    <a href="#feedback">Feedback</a>
+    <a class="brand" href="#top">⌂ Smart Home</a>
+    <div class="nav-desk"><div class="dd"><button class="dd-btn" aria-expanded="false">Zuhause<i></i></button><div class="dd-panel"><a href="#energie"><b>Energie</b><small>Strom, PV, Wärmepumpe</small></a><a href="#heizung"><b>Heizung</b><small>Raum für Raum</small></a><a href="#sicherheit"><b>Sicherheit</b><small>Kameras & Alarme</small></a><a href="#komfort"><b>Komfort</b><small>Licht, Alexa, Alltag</small></a></div></div><div class="dd"><button class="dd-btn" aria-expanded="false">Steuerung<i></i></button><div class="dd-panel"><a href="#fernbedienung"><b>Fernbedienung</b><small>Saugroboter per Tippen</small></a><a href="#automationen"><b>Automationen</b><small>YAML-Beispiele</small></a><a href="#n8n"><b>n8n</b><small>Botengänge & Mails</small></a></div></div><div class="dd"><button class="dd-btn" aria-expanded="false">Infrastruktur<i></i></button><div class="dd-panel"><a href="#netzwerk"><b>Netzwerk 3D</b><small>Das Heimnetz als Modell</small></a><a href="#server"><b>Server<span class="new">Neu</span></b><small>Proxmox & Glance</small></a><a href="#paperless"><b>Paperless</b><small>Dokumente papierlos</small></a><a href="#technik"><b>Technik</b><small>Unter der Haube</small></a></div></div><div class="dd"><button class="dd-btn" aria-expanded="false">Projekt<i></i></button><div class="dd-panel"><a href="#entstehung"><b>Der Weg hierher</b><small>Zeitleiste</small></a><a href="#danke"><b>Danke</b><small>Projekte & Menschen</small></a></div></div></div>
+    <a class="nav-cta" href="#feedback">Feedback</a>
+    <span class="nav-here" aria-hidden="true"></span>
+    <button class="burger" aria-label="Menü öffnen" aria-expanded="false"><span></span><span></span></button>
   </div>
   <div id="progress"></div>
 </nav>
+<div class="sheet" hidden><div class="sheet-inner"><div class="sh-group"><p>Zuhause</p><a href="#energie"><b>Energie</b><small>Strom, PV, Wärmepumpe</small></a><a href="#heizung"><b>Heizung</b><small>Raum für Raum</small></a><a href="#sicherheit"><b>Sicherheit</b><small>Kameras & Alarme</small></a><a href="#komfort"><b>Komfort</b><small>Licht, Alexa, Alltag</small></a></div><div class="sh-group"><p>Steuerung</p><a href="#fernbedienung"><b>Fernbedienung</b><small>Saugroboter per Tippen</small></a><a href="#automationen"><b>Automationen</b><small>YAML-Beispiele</small></a><a href="#n8n"><b>n8n</b><small>Botengänge & Mails</small></a></div><div class="sh-group"><p>Infrastruktur</p><a href="#netzwerk"><b>Netzwerk 3D</b><small>Das Heimnetz als Modell</small></a><a href="#server"><b>Server<span class="new">Neu</span></b><small>Proxmox & Glance</small></a><a href="#paperless"><b>Paperless</b><small>Dokumente papierlos</small></a><a href="#technik"><b>Technik</b><small>Unter der Haube</small></a></div><div class="sh-group"><p>Projekt</p><a href="#entstehung"><b>Der Weg hierher</b><small>Zeitleiste</small></a><a href="#danke"><b>Danke</b><small>Projekte & Menschen</small></a></div><a class="sheet-cta" href="#feedback">Hinweise &amp; Fragen</a></div></div>
 
-<header class="hero">
+<header class="hero" id="top">
   <p class="eyebrow">Home Assistant · Projekt</p>
   <h1><span class="w" style="--i:0">Ein</span> <span class="w" style="--i:1">Haus,</span><br><span class="w" style="--i:2">das</span> <span class="w" style="--i:3">mitdenkt.</span></h1>
   <p class="lead">Photovoltaik, Wärmepumpe, Pelletofen, Kameras und Alexa – alles in einer Oberfläche, lokal gesteuert und automatisiert.</p>
@@ -1057,6 +1107,40 @@
       if (vis && !run) { run = true; tPrev = performance.now(); requestAnimationFrame(frame); }
       else if (!vis) run = false;
     }).observe(box);
+  })();
+</script>
+<script>
+  /* ===== Navigation: Dropdowns, Handy-Menü, aktueller Abschnitt ===== */
+  (() => {
+    const hov = matchMedia('(hover: hover)').matches;
+    const dds = [...document.querySelectorAll('.dd')], sheet = document.querySelector('.sheet'),
+          burger = document.querySelector('.burger'), here = document.querySelector('.nav-here');
+    const close = () => dds.forEach(d => { d.classList.remove('open'); d.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); });
+    dds.forEach(d => {
+      const b = d.querySelector('.dd-btn');
+      b.addEventListener('click', e => { e.stopPropagation(); const o = hov || !d.classList.contains('open'); close(); d.classList.toggle('open', o); b.setAttribute('aria-expanded', o); });
+      if (hov) {
+        let t; d.addEventListener('mouseenter', () => { clearTimeout(t); close(); d.classList.add('open'); });
+        d.addEventListener('mouseleave', () => { t = setTimeout(() => d.classList.remove('open'), 180); });
+      }
+    });
+    document.addEventListener('click', close);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { close(); setMenu(false); } });
+    const setMenu = o => { document.body.classList.toggle('menu-open', o); sheet.hidden = !o; burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Menü schließen' : 'Menü öffnen'); };
+    burger.addEventListener('click', () => setMenu(sheet.hidden));
+    document.querySelectorAll('.dd-panel a, .sheet a').forEach(a => a.addEventListener('click', () => { close(); setMenu(false); }));
+    const all = [...document.querySelectorAll('.nav-desk a, .sheet a:not(.sheet-cta)')];
+    const ids = [...new Set(all.map(a => a.getAttribute('href')))].concat('#feedback');
+    const secs = ids.map(i => document.querySelector(i)).filter(Boolean);
+    const names = Object.fromEntries([...document.querySelectorAll('.sheet a')].map(a => [a.getAttribute('href'), (a.querySelector('b') || a).firstChild.textContent]));
+    names['#feedback'] = 'Feedback';
+    const sync = () => {
+      let cur = null; secs.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .35) cur = '#' + s.id; });
+      all.forEach(a => a.classList.toggle('active', a.getAttribute('href') === cur));
+      dds.forEach(d => d.classList.toggle('has-active', !!d.querySelector('a.active')));
+      here.textContent = cur ? names[cur] || '' : '';
+    };
+    addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true }); sync();
   })();
 </script>
 </body>
