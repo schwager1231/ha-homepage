@@ -437,9 +437,9 @@
     <div class="card"><div class="icon">💧</div><h3>Wassersensor</h3>
       <p>Im Keller. Push-Nachricht sofort, Sprachansage nur tagsüber.</p></div>
     <div class="card"><div class="icon">🔐</div><h3>Alarmanlage</h3>
-      <p>Blink und UniFi Alarm-Manager schalten sich automatisch scharf, wenn niemand zuhause ist – und unscharf bei der Heimkehr.</p></div>
+      <p>In Home Assistant eingebunden, mit Meldung aufs Smartphone.</p></div>
     <div class="card"><div class="icon">📷</div><h3>Kameras</h3>
-      <p>UniFi Protect, Reolink, Blink und eufy – mit Bewegungserkennung und Türklingel.</p></div>
+      <p>Mit Bewegungserkennung und Türklingel, alles in einer Ansicht.</p></div>
     <div class="card"><div class="icon">📶</div><h3>Netzwerk-Wächter</h3>
       <p>Ist der Router, der Switch oder ein Access Point länger als fünf Minuten weg, kommt eine Meldung, und eine zweite, sobald er wieder da ist. Jedes neue Gerät im WLAN wird ebenfalls gemeldet.</p></div>
   </div>
@@ -462,7 +462,7 @@
     <div class="card"><div class="icon">💾</div><h3>NAS-Überwachung</h3>
       <p>Festplatten, Volume, Füllstand und Temperatur – Warnung nur, wenn wirklich etwas ist.</p></div>
     <div class="card"><div class="icon">🏠</div><h3>Wer ist zuhause?</h3>
-      <p>Die Smartphones im WLAN verraten, wer da ist. Kommt jemand heim, begrüßt Alexa in der Küche nach ein paar Minuten, nachts bleibt sie still.</p></div>
+      <p>Home Assistant kann auf Anwesenheit reagieren, zum Beispiel mit einer Begrüßung durch Alexa.</p></div>
   </div>
 </section></div>
 
@@ -625,8 +625,7 @@
       <span class="pill">SolaX Cloud</span><span class="pill">APsystems EZ1</span><span class="pill">Tasmota</span>
       <span class="pill">Xtend Tuya</span><span class="pill">Utility Meter</span><span class="pill">Homematic IP</span></div>
     <div class="card"><h3>Sicherheit</h3>
-      <span class="pill">UniFi Protect</span><span class="pill">UniFi Network</span><span class="pill">Netzwerk-3D-Karte (eigene)</span><span class="pill">Reolink</span>
-      <span class="pill">Blink</span><span class="pill">eufy</span></div>
+      <span class="pill">Kameras</span><span class="pill">UniFi Network</span><span class="pill">Netzwerk-3D-Karte (eigene)</span><span class="pill">Alarmanlage</span></div>
     <div class="card"><h3>Haus &amp; Medien</h3>
       <span class="pill">Alexa Devices</span><span class="pill">Philips Hue</span><span class="pill">Meross</span>
       <span class="pill">Sonoff</span><span class="pill">Gree Klima</span><span class="pill">Google Cast</span>
@@ -646,7 +645,7 @@
     <li><span class="n">Okt 2026</span><div><b>Claude bekommt Zugang zu Home Assistant</b>
       <p>Über einen MCP-Server (ha-mcp) kann Claude Home Assistant direkt lesen und bearbeiten: Automationen, Skripte, Helfer, Dashboards. Ich beschreibe, was ich will, Claude baut es nach den Best Practices von Home Assistant, und ich prüfe das Ergebnis. Ab hier ging es deutlich schneller.</p></div></li>
     <li><span class="n">Okt 2026</span><div><b>Sicherheit zuerst</b>
-      <p>In den ersten Tagen kamen UniFi Protect und Blink dazu, Rauchmelder und Wassersensor melden sich per Push und Alexa-Durchsage, und die Alarmanlage schaltet sich nach Anwesenheit selbst scharf. Ein Sammelsensor meldet jede schwache Batterie.</p></div></li>
+      <p>In den ersten Tagen kamen Kameras und Alarmanlage dazu, Rauchmelder und Wassersensor melden sich per Push und Alexa-Durchsage. Ein Sammelsensor meldet jede schwache Batterie.</p></div></li>
     <li><span class="n">Okt 2026</span><div><b>Der Pelletofen spricht</b>
       <p>Das smartCon-Modul liefert nur kryptische Rohdaten. Gemeinsam haben wir die Statuscodes entschlüsselt und daraus Klartext, Temperaturen und einen sicher begrenzten Sollwert-Schieber gemacht.</p></div></li>
     <li><span class="n">Okt 2026</span><div><b>NAS, Fernzugriff und HTTPS</b>
@@ -660,7 +659,7 @@
     <li><span class="n">Nov 2026</span><div><b>Der Papierkram wird digital</b>
       <p>Paperless-ngx übernimmt die Dokumente: Scans vom Drucker wandern automatisch hinein, werden per Texterkennung durchsuchbar und sortiert. Über die Paperless-Integration sieht Home Assistant den Posteingang und meldet jedes neue Dokument aufs Handy.</p></div></li>
     <li><span class="n">Nov 2026</span><div><b>Das Netzwerk passt auf sich auf</b>
-      <p>Die FRITZ!Box ist eingebunden, ein Wächter meldet, wenn Router, Switch oder ein Access Point ausfallen, und jedes neue Gerät im WLAN fällt sofort auf. Über die Smartphones im WLAN weiß Home Assistant, wer zuhause ist.</p></div></li>
+      <p>Die FRITZ!Box ist eingebunden, ein Wächter meldet, wenn Router, Switch oder ein Access Point ausfallen, und jedes neue Gerät im WLAN fällt sofort auf.</p></div></li>
     <li><span class="n">Nov 2026</span><div><b>Die Heizung wird Raum für Raum smart</b>
       <p>Homematic IP bringt die Raumthermostate der Fußbodenheizung in Home Assistant. Dazu kamen ein Urlaubsmodus für das ganze Haus, eine Automation, die Solarstrom-Überschuss als Wärme im Fußboden speichert, und die Arbeitszahl der Wärmepumpe für Tag und Monat.</p></div></li>
     <li><span class="n">Nov 2026</span><div><b>Die Saugroboter bekommen eine Fernbedienung</b>
@@ -688,7 +687,7 @@
   </div>
 
   <h3 class="sub-h">Was als Nächstes kommt</h3>
-  <p class="next">Die beiden Balkonkraftwerke, die eufy-Kameras, der Geschirrspüler und ein Wasserzähler sollen noch eingebunden werden. Auf dem NAS zieht Jellyfin für Filme ein. Und dann gibt es noch die Idee „Jarvis“: ein eigener Sprachassistent für Home Assistant auf separater Hardware.</p>
+  <p class="next">Die beiden Balkonkraftwerke, weitere Geräte, der Geschirrspüler und ein Wasserzähler sollen noch eingebunden werden. Auf dem NAS zieht Jellyfin für Filme ein. Und dann gibt es noch die Idee „Jarvis“: ein eigener Sprachassistent für Home Assistant auf separater Hardware.</p>
 
   <p class="quote">Die Ideen und Entscheidungen kommen von mir, die Fleißarbeit und das Prüfen von Claude. So macht Basteln Spaß.<span>Mein Fazit bis hierher</span></p>
 </section>
@@ -762,7 +761,6 @@
   const autos = [
     { f: 'rauchmelder.yaml',      i: '🔥', t: 'Rauchmelder',              d: 'Push + Durchsage im ganzen Haus' },
     { f: 'wassersensor.yaml',     i: '💧', t: 'Wassersensor Keller',      d: 'Push sofort, Sprachansage nur tagsüber' },
-    { f: 'alarm.yaml',            i: '🔐', t: 'Alarm scharf / unscharf',  d: 'Anwesenheitsbasiert, zwei Alarmsysteme' },
     { f: 'batterien.yaml',        i: '🔋', t: 'Batterie-Überwachung',     d: 'Template-Sensor + zwei Automationen' },
     { f: 'muellabfuhr.yaml',      i: '🗑️', t: 'Müllabfuhr',               d: 'Abfuhrkalender + Erinnerungen' },
     { f: 'nas-warnungen.yaml',    i: '💾', t: 'NAS-Warnungen',            d: 'Festplatten, Füllstand, Temperatur' },
