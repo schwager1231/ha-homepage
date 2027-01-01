@@ -189,6 +189,7 @@
   .new { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 2px 8px; border-radius: 980px;
     background: var(--sun); color: #000; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; line-height: 1.5; }
   h2 .new { font-size: 13px; vertical-align: super; }
+  .new.wip { background: rgba(255,255,255,.08); color: #9ecbff; border: 1px solid rgba(158,203,255,.35); }
   .nav-inner a .new { margin-left: 4px; font-size: 9px; padding: 1px 6px; }
   .quote span { display: block; font-size: 15px; color: var(--muted); margin-top: 12px; letter-spacing: 0; }
 
@@ -696,6 +697,8 @@
       <p>Proxmox schickt seine Meldungen an Home Assistant und von dort aufs Smartphone. Jede fehlgeschlagene Anmeldung bei Home Assistant fällt sofort auf.</p></div></li>
     <li><span class="n">Jan 2027</span><div><b>Die Kameras erkennen Personen<span class="new">Neu</span></b>
       <p>Frigate wertet die Kamerabilder lokal aus und schickt bei einer Person ein Foto aufs Smartphone. Neue stabile Frigate-Versionen meldet Home Assistant über einen Feed.</p></div></li>
+    <li><span class="n">Jan 2027</span><div><b>Temperaturmessung an der Heizung<span class="new wip">In Umsetzung</span></b>
+      <p>Sechs Temperaturfühler sind an der Heizung schon verbaut. Ein ESP32 mit ESPHome liest sie aus und ist in Home Assistant bereits angelegt. Sobald er in Betrieb geht, kommen die Temperaturen ins Dashboard.</p></div></li>
   </ol>
 
   <h3 class="sub-h">Was ich anderen mitgeben möchte</h3>
